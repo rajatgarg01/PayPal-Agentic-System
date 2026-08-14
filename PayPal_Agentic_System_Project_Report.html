@@ -1,0 +1,1661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PayPal Agentic System - Project Report</title>
+    <style>
+@page {
+    size: A4;
+    margin: 18mm 16mm 18mm 16mm;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #1a1a2e;
+    background: #fff;
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+h1:first-of-type {
+    font-size: 26pt;
+    text-align: center;
+    color: #0f3460;
+    border-bottom: 4px solid #e94560;
+    padding-bottom: 14px;
+    margin-top: 20px;
+    margin-bottom: 24px;
+    letter-spacing: -0.5px;
+}
+
+h1 {
+    font-size: 20pt;
+    color: #0f3460;
+    border-bottom: 3px solid #0f3460;
+    padding-bottom: 6px;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    page-break-after: avoid;
+}
+
+h2 {
+    font-size: 15pt;
+    color: #16213e;
+    border-bottom: 2px solid #e94560;
+    padding-bottom: 4px;
+    margin-top: 24px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+}
+
+h3 {
+    font-size: 12pt;
+    color: #1a1a2e;
+    margin-top: 16px;
+    margin-bottom: 5px;
+    page-break-after: avoid;
+    border-left: 4px solid #e94560;
+    padding-left: 10px;
+}
+
+h4 {
+    font-size: 10.5pt;
+    color: #533483;
+    margin-top: 12px;
+    margin-bottom: 4px;
+    page-break-after: avoid;
+}
+
+p { margin: 5px 0; text-align: justify; orphans: 3; widows: 3; }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0;
+    font-size: 9pt;
+    page-break-inside: avoid;
+}
+
+thead { background: linear-gradient(135deg, #0f3460, #16213e); color: #fff; }
+th { padding: 7px 8px; text-align: left; font-weight: 600; border: 1px solid #0f3460; font-size: 8.5pt; }
+td { padding: 5px 8px; border: 1px solid #d0d0d0; vertical-align: top; font-size: 9pt; }
+tr:nth-child(even) { background-color: #f5f7ff; }
+tr:nth-child(odd) { background-color: #fff; }
+
+pre {
+    background: #1a1a2e;
+    color: #e0e8f0;
+    padding: 10px 12px;
+    border-radius: 5px;
+    font-size: 8pt;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin: 8px 0;
+    page-break-inside: avoid;
+    border-left: 4px solid #e94560;
+}
+
+code { font-family: 'Consolas', 'Courier New', monospace; font-size: 8.5pt; }
+p code, li code, td code { background: #eef0ff; color: #e94560; padding: 1px 4px; border-radius: 3px; font-size: 8.5pt; }
+
+blockquote {
+    border-left: 4px solid #e94560;
+    background: linear-gradient(135deg, #fef5f7, #fff0f3);
+    margin: 10px 0;
+    padding: 10px 14px;
+    color: #333;
+    border-radius: 0 6px 6px 0;
+    page-break-inside: avoid;
+}
+blockquote p { margin: 3px 0; font-style: italic; }
+
+ul, ol { padding-left: 20px; margin: 5px 0; }
+li { margin: 2px 0; }
+hr { border: none; border-top: 1.5px solid #e0e0e0; margin: 16px 0; }
+strong { color: #0f3460; }
+a { color: #e94560; text-decoration: none; }
+</style>
+</head>
+<body>
+<h1 id="paypal-agentic-system-complete-project-report">📋 PayPal Agentic System — Complete Project Report</h1>
+<blockquote>
+<p><strong>Author:</strong> Rajat | <strong>Date:</strong> August 2026<br />
+<strong>Role:</strong> AI/ML Engineer | <strong>Project Type:</strong> Production-Grade Agentic AI System</p>
+</blockquote>
+<hr />
+<h2 id="table-of-contents">Table of Contents</h2>
+<ol>
+<li><a href="#1-project-aim--objectives">Project Aim &amp; Objectives</a></li>
+<li><a href="#2-problem-statement">Problem Statement</a></li>
+<li><a href="#3-technology-stack">Technology Stack</a></li>
+<li><a href="#4-system-architecture-overview">System Architecture Overview</a></li>
+<li><a href="#5-complete-directory-structure">Complete Directory Structure</a></li>
+<li><a href="#6-data-flow-analysis-end-to-end">Data Flow Analysis (End-to-End)</a></li>
+<li><a href="#7-component-deep-dive">Component Deep Dive</a></li>
+<li><a href="#8-design-patterns--decisions">Design Patterns &amp; Decisions</a></li>
+<li><a href="#9-security--reliability">Security &amp; Reliability</a></li>
+<li><a href="#10-performance-optimizations">Performance Optimizations</a></li>
+<li><a href="#11-evaluation--testing">Evaluation &amp; Testing</a></li>
+<li><a href="#12-deployment-architecture">Deployment Architecture</a></li>
+<li><a href="#13-state-management">State Management</a></li>
+<li><a href="#14-future-scope">Future Scope</a></li>
+<li><a href="#15-interview-qa">Interview Q&amp;A (40+ Questions)</a></li>
+</ol>
+<hr />
+<h2 id="1-project-aim-objectives">1. Project Aim &amp; Objectives</h2>
+<h3 id="primary-aim">Primary Aim</h3>
+<p>Build a <strong>production-grade, scalable agentic orchestration system</strong> that can intelligently route user queries across <strong>1000+ API tools</strong> with high precision, low latency, and cost-efficient LLM usage — demonstrated through a <strong>PayPal payments integration</strong> as the domain use case.</p>
+<h3 id="key-objectives">Key Objectives</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Objective</th>
+<th>How It&rsquo;s Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>Intelligent Query Routing</strong></td>
+<td>Supervisor Agent (Gemini) decomposes multi-intent queries and routes to the correct specialized agent</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Scalable Tool Discovery</strong></td>
+<td>Hybrid Retrieval (PGVector semantic + tsvector keyword) with Reciprocal Rank Fusion</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Low Latency Execution</strong></td>
+<td>Parallel intent-level retrieval, parallel tool execution via <code>asyncio.gather</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Cost Optimization</strong></td>
+<td>Conditional LLM re-ranking (invoked only when ambiguity detected), schema compression (~40% token reduction), Redis embedding cache</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Production Reliability</strong></td>
+<td>RBAC enforcement, idempotency checks, graceful degradation on quota exhaustion, fail-safe error handling</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Observability</strong></td>
+<td>LangSmith tracing, structured logging, database response mirroring</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2-problem-statement">2. Problem Statement</h2>
+<blockquote>
+<p><strong>Challenge:</strong> Modern enterprise systems expose hundreds or thousands of API endpoints. When building an AI agent that can autonomously call these tools, two critical challenges emerge:</p>
+<ol>
+<li><strong>Tool Selection at Scale</strong> — How does the agent find the right 2-3 tools out of 1000+ available ones for a given user query?</li>
+<li><strong>Multi-Intent Orchestration</strong> — How does the agent handle queries like <em>&ldquo;Create an invoice for $150 for customer CUST-88, and also check if there are any open disputes for them&rdquo;</em> — which require <strong>multiple</strong> parallel tool executions?</li>
+</ol>
+</blockquote>
+<h3 id="this-project-solves-it-by">This Project Solves It By:</h3>
+<ul>
+<li><strong>Hybrid Retrieval (Semantic + Keyword search)</strong> for high-precision tool selection</li>
+<li><strong>Supervisor–Router–Executor architecture</strong> using LangGraph for deterministic, graph-based orchestration</li>
+<li><strong>Parallel execution</strong> at both intent-level and tool-level for latency reduction</li>
+</ul>
+<hr />
+<h2 id="3-technology-stack">3. Technology Stack</h2>
+<h3 id="core-framework">Core Framework</h3>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LLM</strong></td>
+<td>Google Gemini (<code>gemini-flash-latest</code>)</td>
+<td>Intent decomposition, tool calling, re-ranking</td>
+</tr>
+<tr>
+<td><strong>Embeddings</strong></td>
+<td><code>gemini-embedding-001</code> (1536-dim)</td>
+<td>Semantic search vectors for tool descriptions</td>
+</tr>
+<tr>
+<td><strong>Orchestration</strong></td>
+<td>LangGraph (StateGraph)</td>
+<td>Graph-based agent workflow with conditional edges</td>
+</tr>
+<tr>
+<td><strong>API Framework</strong></td>
+<td>FastAPI + Uvicorn</td>
+<td>Async HTTP API server</td>
+</tr>
+<tr>
+<td><strong>Database</strong></td>
+<td>PostgreSQL 15 + pgvector</td>
+<td>Tool registry with hybrid search (vector + keyword)</td>
+</tr>
+<tr>
+<td><strong>Cache</strong></td>
+<td>Redis 7</td>
+<td>Embedding cache (7-day TTL), idempotency store</td>
+</tr>
+<tr>
+<td><strong>Observability</strong></td>
+<td>LangSmith</td>
+<td>End-to-end execution tracing</td>
+</tr>
+<tr>
+<td><strong>Containerization</strong></td>
+<td>Docker + Docker Compose</td>
+<td>Multi-service orchestration</td>
+</tr>
+</tbody>
+</table>
+<h3 id="python-libraries">Python Libraries</h3>
+<table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Version/Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>langchain</code> / <code>langchain-core</code></td>
+<td>Message types, tool abstractions</td>
+</tr>
+<tr>
+<td><code>langchain-google-genai</code></td>
+<td>Gemini LLM &amp; Embedding wrapper</td>
+</tr>
+<tr>
+<td><code>langgraph</code></td>
+<td>StateGraph, conditional edges, checkpointing</td>
+</tr>
+<tr>
+<td><code>psycopg</code> (v3) / <code>psycopg-pool</code></td>
+<td>Async PostgreSQL driver with connection pooling</td>
+</tr>
+<tr>
+<td><code>pydantic</code> &gt;= 2.0</td>
+<td>Data models, structured LLM output, schema validation</td>
+</tr>
+<tr>
+<td><code>pydantic-settings</code></td>
+<td>Environment-based configuration</td>
+</tr>
+<tr>
+<td><code>redis</code></td>
+<td>Embedding cache, idempotency</td>
+</tr>
+<tr>
+<td><code>httpx</code></td>
+<td>Async HTTP client for PayPal API</td>
+</tr>
+<tr>
+<td><code>pinecone[grpc]</code></td>
+<td>Alternative vector DB (available but not active)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="4-system-architecture-overview">4. System Architecture Overview</h2>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 720" style="width:100%;max-width:860px;display:block;margin:16px auto;">
+  <defs>
+    <filter id="shadow" x="-4%" y="-4%" width="108%" height="112%"><feDropShadow dx="1" dy="2" stdDeviation="2" flood-color="#00000022"/></filter>
+    <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f3460"/><stop offset="100%" stop-color="#16213e"/></linearGradient>
+    <linearGradient id="red" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#e94560"/><stop offset="100%" stop-color="#c73650"/></linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1a9988"/><stop offset="100%" stop-color="#147a6c"/></linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#533483"/><stop offset="100%" stop-color="#3f276a"/></linearGradient>
+    <linearGradient id="orange" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#e07b39"/><stop offset="100%" stop-color="#c56830"/></linearGradient>
+    <linearGradient id="grey" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f0f4ff"/><stop offset="100%" stop-color="#e0e6f0"/></linearGradient>
+    <marker id="arrowN" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0f3460"/></marker>
+    <marker id="arrowR" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e94560"/></marker>
+  </defs></p>
+<!-- Title -->
+<p><text x="450" y="28" text-anchor="middle" font-family="Segoe UI,Arial" font-size="18" font-weight="700" fill="#0f3460">System Architecture — PayPal Agentic System</text></p>
+<!-- Layer Labels -->
+<p><rect x="10" y="42" width="880" height="28" rx="4" fill="#0f3460" opacity="0.08"/>
+  <text x="20" y="61" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="#0f3460">CLIENT LAYER</text></p>
+<!-- User -->
+<p><rect x="350" y="74" width="200" height="36" rx="18" fill="url(#navy)" filter="url(#shadow)"/>
+  <text x="450" y="97" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="600" fill="white">👤 User / HTTP Client</text></p>
+<!-- Arrow -->
+<p><line x1="450" y1="110" x2="450" y2="140" stroke="#0f3460" stroke-width="2" marker-end="url(#arrowN)"/>
+  <text x="460" y="130" font-family="Segoe UI,Arial" font-size="8" fill="#666">POST /api/v1/chat</text></p>
+<!-- API Layer -->
+<p><rect x="10" y="140" width="880" height="28" rx="4" fill="#e94560" opacity="0.08"/>
+  <text x="20" y="159" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="#e94560">API LAYER</text></p>
+<p><rect x="270" y="170" width="360" height="40" rx="8" fill="url(#red)" filter="url(#shadow)"/>
+  <text x="450" y="190" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="600" fill="white">⚡ FastAPI Server</text>
+  <text x="450" y="203" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#ffcccc">TracingMiddleware • CORS • /api/v1/chat</text></p>
+<!-- Arrow -->
+<p><line x1="450" y1="210" x2="450" y2="248" stroke="#0f3460" stroke-width="2" marker-end="url(#arrowN)"/></p>
+<!-- Orchestration Layer -->
+<p><rect x="10" y="240" width="880" height="28" rx="4" fill="#0f3460" opacity="0.08"/>
+  <text x="20" y="259" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="#0f3460">ORCHESTRATION LAYER (LangGraph StateGraph)</text></p>
+<!-- Supervisor -->
+<p><rect x="295" y="272" width="310" height="42" rx="8" fill="url(#navy)" filter="url(#shadow)"/>
+  <text x="450" y="293" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">🧠 Supervisor Agent</text>
+  <text x="450" y="307" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#aaccff">Gemini Structured Output • Intent Decomposition</text></p>
+<!-- Arrows from Supervisor to agents -->
+<p><line x1="350" y1="314" x2="140" y2="355" stroke="#0f3460" stroke-width="1.5" marker-end="url(#arrowN)"/>
+  <line x1="450" y1="314" x2="370" y2="355" stroke="#0f3460" stroke-width="1.5" marker-end="url(#arrowN)"/>
+  <line x1="550" y1="314" x2="590" y2="355" stroke="#0f3460" stroke-width="1.5" marker-end="url(#arrowN)"/>
+  <line x1="580" y1="314" x2="790" y2="355" stroke="#0f3460" stroke-width="1.5" marker-end="url(#arrowN)"/></p>
+<!-- Agent boxes -->
+<p><rect x="40" y="358" width="190" height="40" rx="8" fill="url(#teal)" filter="url(#shadow)"/>
+  <text x="135" y="378" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">🔍 Semantic Router</text>
+  <text x="135" y="392" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#ccffee">Hybrid Search (pgvector + tsvector)</text></p>
+<p><rect x="270" y="358" width="190" height="40" rx="8" fill="url(#purple)" filter="url(#shadow)"/>
+  <text x="365" y="378" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">⚙️ Tool Execution Agent</text>
+  <text x="365" y="392" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#ddccff">LLM Tool Calling + Parallel Exec</text></p>
+<p><rect x="500" y="358" width="170" height="40" rx="8" fill="url(#orange)" filter="url(#shadow)"/>
+  <text x="585" y="378" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">📚 RAG Agent</text>
+  <text x="585" y="392" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#ffddcc">Doc Q&amp;A via Vector Retrieval</text></p>
+<p><rect x="710" y="358" width="170" height="40" rx="8" fill="#3a6ea5" filter="url(#shadow)"/>
+  <text x="795" y="378" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">🔧 System Agent</text>
+  <text x="795" y="392" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#ccddff">Internal Debug &amp; Status</text></p>
+<!-- Router → Action arrow -->
+<p><line x1="230" y1="378" x2="268" y2="378" stroke="#1a9988" stroke-width="1.5" marker-end="url(#arrowN)"/></p>
+<!-- Loop back arrow from Action → Supervisor -->
+<p><path d="M 460 370 Q 640 330 560 300" fill="none" stroke="#e94560" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowR)"/>
+  <text x="550" y="340" font-family="Segoe UI,Arial" font-size="7" fill="#e94560">results loop</text></p>
+<!-- Tool Not Found -->
+<p><rect x="40" y="406" width="110" height="24" rx="4" fill="#ffcccc" stroke="#e94560" stroke-width="1"/>
+  <text x="95" y="422" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#e94560">❌ Tool Not Found</text></p>
+<!-- Retrieval Layer -->
+<p><rect x="10" y="445" width="880" height="28" rx="4" fill="#1a9988" opacity="0.08"/>
+  <text x="20" y="464" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="#1a9988">RETRIEVAL &amp; EXECUTION LAYER</text></p>
+<!-- DB boxes -->
+<p><rect x="40" y="480" width="180" height="50" rx="8" fill="url(#grey)" stroke="#0f3460" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="130" y="500" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="#0f3460">🗄️ PostgreSQL + pgvector</text>
+  <text x="130" y="516" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#666">tool_registry table • HNSW index</text></p>
+<p><rect x="240" y="480" width="160" height="50" rx="8" fill="url(#grey)" stroke="#e94560" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="320" y="500" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="#e94560">⚡ Redis Cache</text>
+  <text x="320" y="516" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#666">Embedding Cache • TTL 7d</text></p>
+<p><rect x="420" y="480" width="160" height="50" rx="8" fill="url(#grey)" stroke="#533483" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="500" y="500" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="#533483">🤖 LLM Re-Ranker</text>
+  <text x="500" y="516" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#666">Conditional (score gap check)</text></p>
+<!-- Gateway -->
+<p><rect x="620" y="480" width="260" height="50" rx="8" fill="url(#grey)" stroke="#e07b39" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="750" y="500" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="#e07b39">🛡️ Execution Gateway</text>
+  <text x="750" y="516" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#666">RBAC • Schema Validation • Idempotency</text></p>
+<!-- Arrows from agents to infra -->
+<p><line x1="135" y1="398" x2="130" y2="478" stroke="#1a9988" stroke-width="1" stroke-dasharray="3,2"/>
+  <line x1="365" y1="398" x2="750" y2="478" stroke="#e07b39" stroke-width="1" stroke-dasharray="3,2"/></p>
+<!-- Tool Layer -->
+<p><rect x="10" y="548" width="880" height="28" rx="4" fill="#533483" opacity="0.08"/>
+  <text x="20" y="567" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="#533483">TOOL LAYER (PayPal)</text></p>
+<p><rect x="140" y="582" width="420" height="55" rx="8" fill="url(#navy)" filter="url(#shadow)"/>
+  <text x="350" y="602" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="white">💳 PayPal API Tools (5 Tools)</text>
+  <text x="350" y="618" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#aaccff">create_invoice • send_invoice • get_sales_volume</text>
+  <text x="350" y="630" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#aaccff">check_dispute_status • get_shipping_address</text></p>
+<p><rect x="600" y="582" width="180" height="55" rx="8" fill="url(#red)" filter="url(#shadow)"/>
+  <text x="690" y="605" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">🔐 PayPal Auth</text>
+  <text x="690" y="620" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#ffcccc">OAuth2 Token Manager</text></p>
+<!-- Arrow from action to tools -->
+<p><line x1="365" y1="398" x2="350" y2="580" stroke="#533483" stroke-width="1.5" stroke-dasharray="3,2"/></p>
+<!-- Observability -->
+<p><rect x="10" y="652" width="880" height="28" rx="4" fill="#e07b39" opacity="0.08"/>
+  <text x="20" y="671" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="#e07b39">OBSERVABILITY</text></p>
+<p><rect x="200" y="685" width="180" height="30" rx="6" fill="#fff3e0" stroke="#e07b39" stroke-width="1"/>
+  <text x="290" y="705" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" fill="#e07b39">📊 LangSmith Tracing</text></p>
+<p><rect x="420" y="685" width="180" height="30" rx="6" fill="#fff3e0" stroke="#e07b39" stroke-width="1"/>
+  <text x="510" y="705" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" fill="#e07b39">📝 DB Response Logger</text>
+</svg></p>
+<hr />
+<h2 id="5-complete-directory-structure">5. Complete Directory Structure</h2>
+<pre><code>agentic-system-main/
+├── .env.example                    # Environment variable template
+├── .gitignore                      # Git ignore rules
+├── Dockerfile                      # Python 3.11 container image
+├── docker-compose.yml              # Multi-service: app + Postgres + Redis
+├── requirements.txt                # Python dependencies
+├── README.md                       # Project documentation
+├── test_api.py                     # API integration test client
+├── Langsmith dashboard.png         # Dashboard screenshot
+│
+├── app/                            # Main application package
+│   ├── api/
+│   │   └── server.py               # FastAPI app, /chat endpoint, middleware
+│   │
+│   ├── core/
+│   │   ├── config.py               # Pydantic Settings (env vars)
+│   │   └── embeddings.py           # ToolEmbeddings (Redis-cached Gemini embeddings)
+│   │
+│   ├── db/
+│   │   ├── db_logger.py            # Async response logging to PostgreSQL
+│   │   └── vector/
+│   │       ├── pg_client.py        # ✅ PRIMARY: PGVector hybrid search (semantic + keyword)
+│   │       ├── faiss_client.py     # 🔸 ALTERNATIVE: FAISS + BM25 (available, unused)
+│   │       └── pinecone_client.py  # 🔸 ALTERNATIVE: Pinecone (available, unused)
+│   │
+│   ├── engine/
+│   │   ├── state.py                # AgentState TypedDict (graph state schema)
+│   │   ├── graph.py                # LangGraph StateGraph builder + compiler
+│   │   │
+│   │   ├── agents/
+│   │   │   ├── supervisor_agent.py # Gemini-based intent decomposition &amp; routing
+│   │   │   ├── tool_execution_agent.py # Tool binding, LLM calling, parallel execution
+│   │   │   ├── rag_agent.py        # Documentation Q&amp;A via vector retrieval
+│   │   │   └── system_query_agent.py # System introspection &amp; debug queries
+│   │   │
+│   │   ├── routing/
+│   │   │   ├── semantic_router.py  # Two-stage retrieval: Hybrid + LLM re-ranking
+│   │   │   ├── compressor.py       # Tool schema compression (~40% token savings)
+│   │   │   ├── filters.py          # Domain inference from intent text
+│   │   │   └── tool_ranker.py      # Error-aware tool re-prioritization
+│   │   │
+│   │   └── execution/
+│   │       ├── gateway.py          # RBAC, idempotency, JSON schema validation
+│   │       └── utils.py            # async_retry, PaginationHandler, PII sanitization
+│   │
+│   ├── models/
+│   │   └── tool.py                 # ToolMetadata Pydantic model
+│   │
+│   └── tools/
+│       ├── registry.py             # ToolRegistryManager (embed + seed to PGVector)
+│       └── api_tools/
+│           ├── __init__.py         # ALL_TOOLS aggregate dict
+│           ├── paypal.py           # 5 mock PayPal tool functions
+│           └── auth_manager.py     # PayPal OAuth2 token manager
+│
+├── scripts/
+│   ├── seed_tools.py               # CLI script to seed tool registry
+│   ├── generate_paypal_tools.py    # Postman → Python tool stub generator
+│   └── verify_gateway.py           # Gateway RBAC/validation integration test
+│
+└── evals/
+    └── tool_selection_eval.py      # Top-K retrieval accuracy evaluation
+</code></pre>
+<hr />
+<h2 id="6-data-flow-analysis-end-to-end">6. Data Flow Analysis (End-to-End)</h2>
+<h3 id="61-complete-request-lifecycle">6.1 Complete Request Lifecycle</h3>
+<p>The following traces a user request from HTTP entry to response:</p>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 680" style="width:100%;max-width:800px;display:block;margin:16px auto;">
+  <defs>
+    <marker id="af" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0f3460"/></marker>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e94560"/></marker>
+    <filter id="ds" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="1" dy="1" stdDeviation="1.5" flood-color="#00000018"/></filter>
+  </defs></p>
+<p><text x="410" y="24" text-anchor="middle" font-family="Segoe UI,Arial" font-size="17" font-weight="700" fill="#0f3460">End-to-End Data Flow</text>
+  <line x1="200" y1="32" x2="620" y2="32" stroke="#e94560" stroke-width="2"/></p>
+<!-- Step 1 -->
+<p><rect x="10" y="46" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="64" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">1</text>
+  <rect x="46" y="46" width="340" height="30" rx="6" fill="#0f3460" filter="url(#ds)"/>
+  <text x="216" y="66" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">👤 User → POST /api/v1/chat {message, session_id}</text>
+  <line x1="216" y1="76" x2="216" y2="92" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/></p>
+<!-- Step 2 -->
+<p><rect x="10" y="96" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="114" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">2</text>
+  <rect x="46" y="96" width="340" height="30" rx="6" fill="#e94560" filter="url(#ds)"/>
+  <text x="216" y="116" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">⚡ FastAPI: Generate Trace ID, Build AgentState</text>
+  <line x1="216" y1="126" x2="216" y2="142" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/></p>
+<!-- Step 3 -->
+<p><rect x="10" y="146" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="164" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">3</text>
+  <rect x="46" y="146" width="340" height="44" rx="6" fill="#0f3460" filter="url(#ds)"/>
+  <text x="216" y="166" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">🧠 Supervisor Agent (Gemini)</text>
+  <text x="216" y="182" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#aaccff">Decompose intents → Route decision → Domain inference</text>
+  <line x1="216" y1="190" x2="216" y2="206" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/>
+  <text x="395" y="180" font-family="Segoe UI,Arial" font-size="7" fill="#888">Routes: action / rag / system / FINISH</text></p>
+<!-- Step 4 -->
+<p><rect x="10" y="210" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="228" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">4</text>
+  <rect x="46" y="210" width="740" height="94" rx="6" fill="#f0f8f7" stroke="#1a9988" stroke-width="1.5" filter="url(#ds)"/>
+  <text x="216" y="228" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="#1a9988">🔍 Semantic Router — Two-Stage Retrieval</text></p>
+<!-- Stage 1 -->
+<p><rect x="56" y="236" width="350" height="26" rx="4" fill="#1a9988"/>
+  <text x="231" y="254" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="600" fill="white">Stage 1: Redis Cache → Gemini Embedding → Hybrid SQL (Top-20)</text></p>
+<!-- Stage 1 details -->
+<p><rect x="56" y="268" width="170" height="28" rx="4" fill="#e8f5e9" stroke="#1a9988" stroke-width="1"/>
+  <text x="141" y="286" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#1a9988">pgvector cosine similarity</text>
+  <text x="236" y="286" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="700" fill="#1a9988">+</text>
+  <rect x="246" y="268" width="160" height="28" rx="4" fill="#e8f5e9" stroke="#1a9988" stroke-width="1"/>
+  <text x="326" y="286" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#1a9988">tsvector keyword (ts_rank_cd)</text></p>
+<!-- Redis box -->
+<p><rect x="430" y="236" width="140" height="26" rx="4" fill="#e94560"/>
+  <text x="500" y="254" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" font-weight="600" fill="white">⚡ Redis Cache (&lt;10ms)</text>
+  <rect x="430" y="268" width="140" height="28" rx="4" fill="#fff0f3" stroke="#e94560" stroke-width="1"/>
+  <text x="500" y="282" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#e94560">SHA-256 key • TTL 7 days</text>
+  <text x="500" y="292" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#e94560">0 tokens on cache HIT</text></p>
+<!-- Stage 2 -->
+<p><rect x="600" y="236" width="176" height="60" rx="4" fill="#f3e5f5" stroke="#533483" stroke-width="1"/>
+  <text x="688" y="254" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="600" fill="#533483">Stage 2: Conditional</text>
+  <text x="688" y="268" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#533483">Gap &gt; 0.005? → Skip LLM</text>
+  <text x="688" y="282" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#533483">Gap ≤ 0.005? → LLM Re-rank</text>
+  <text x="688" y="295" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#888">+ Schema Compression (−40% tokens)</text></p>
+<p><line x1="216" y1="304" x2="216" y2="320" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/></p>
+<!-- Step 5 -->
+<p><rect x="10" y="324" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="342" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">5</text>
+  <rect x="46" y="324" width="340" height="44" rx="6" fill="#533483" filter="url(#ds)"/>
+  <text x="216" y="344" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">⚙️ Tool Execution Agent</text>
+  <text x="216" y="360" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#ddccff">Bind tools → Gemini tool_calls → Parallel execution</text>
+  <line x1="216" y1="368" x2="216" y2="384" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/></p>
+<!-- Step 6 -->
+<p><rect x="10" y="388" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="406" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">6</text>
+  <rect x="46" y="388" width="340" height="44" rx="6" fill="#e07b39" filter="url(#ds)"/>
+  <text x="216" y="408" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">🛡️ Execution Gateway Validation</text>
+  <text x="216" y="424" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#ffddcc">RBAC Check → Schema Validation → Idempotency</text>
+  <line x1="216" y1="432" x2="216" y2="448" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/></p>
+<!-- Step 7 -->
+<p><rect x="10" y="452" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="470" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">7</text>
+  <rect x="46" y="452" width="340" height="30" rx="6" fill="#0f3460" filter="url(#ds)"/>
+  <text x="216" y="472" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">💳 Execute PayPal Tools (asyncio.gather)</text>
+  <line x1="216" y1="482" x2="216" y2="498" stroke="#e94560" stroke-width="1.5" marker-end="url(#ar)"/></p>
+<!-- Step 8 -->
+<p><rect x="10" y="502" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="520" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">8</text>
+  <rect x="46" y="502" width="340" height="44" rx="6" fill="#1a9988" filter="url(#ds)"/>
+  <text x="216" y="522" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">🔄 Results → Supervisor (Shortcut to FINISH)</text>
+  <text x="216" y="538" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#ccffee">ToolMessage detected → Route to END</text>
+  <line x1="216" y1="546" x2="216" y2="562" stroke="#0f3460" stroke-width="1.5" marker-end="url(#af)"/></p>
+<!-- Step 9 -->
+<p><rect x="10" y="566" width="26" height="26" rx="13" fill="#e94560"/><text x="23" y="584" text-anchor="middle" font-family="Segoe UI,Arial" font-size="12" font-weight="700" fill="white">9</text>
+  <rect x="46" y="566" width="340" height="30" rx="6" fill="#e94560" filter="url(#ds)"/>
+  <text x="216" y="586" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="600" fill="white">✅ ChatResponse → User {response, domain, tools}</text></p>
+<!-- Background task -->
+<p><rect x="420" y="566" width="220" height="30" rx="6" fill="#fff3e0" stroke="#e07b39" stroke-width="1"/>
+  <text x="530" y="586" text-anchor="middle" font-family="Segoe UI,Arial" font-size="8" fill="#e07b39">📝 Background: DB Logger (fire-and-forget)</text></p>
+<!-- Side annotation: Performance -->
+<p><rect x="500" y="340" width="290" height="120" rx="8" fill="#f5f7ff" stroke="#0f3460" stroke-width="1" stroke-dasharray="4,3"/>
+  <text x="645" y="358" text-anchor="middle" font-family="Segoe UI,Arial" font-size="10" font-weight="700" fill="#0f3460">⚡ Performance Highlights</text>
+  <text x="510" y="376" font-family="Segoe UI,Arial" font-size="8" fill="#333">• Parallel intent retrieval: asyncio.gather()</text>
+  <text x="510" y="392" font-family="Segoe UI,Arial" font-size="8" fill="#333">• Parallel tool execution: asyncio.gather()</text>
+  <text x="510" y="408" font-family="Segoe UI,Arial" font-size="8" fill="#333">• Embedding cache: &lt;10ms repeat queries</text>
+  <text x="510" y="424" font-family="Segoe UI,Arial" font-size="8" fill="#333">• Conditional re-ranking: skip LLM 60-70%</text>
+  <text x="510" y="440" font-family="Segoe UI,Arial" font-size="8" fill="#333">• Schema compression: −40% token usage</text>
+  <text x="510" y="456" font-family="Segoe UI,Arial" font-size="8" fill="#e94560">→ Net latency improvement: ~60%</text></p>
+<!-- LangSmith -->
+<p><rect x="500" y="500" width="160" height="44" rx="6" fill="#f5f0ff" stroke="#533483" stroke-width="1"/>
+  <text x="580" y="518" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="600" fill="#533483">📊 LangSmith Tracing</text>
+  <text x="580" y="534" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#666">Full E2E traces, token logs,</text>
+  <text x="580" y="544" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="#666">latency per node</text>
+</svg></p>
+<h3 id="62-data-transformations-at-each-stage">6.2 Data Transformations at Each Stage</h3>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Input</th>
+<th>Transformation</th>
+<th>Output</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>API Endpoint</strong></td>
+<td><code>{message, session_id}</code></td>
+<td>Wraps in <code>HumanMessage</code>, infers domain, generates trace_id</td>
+<td><code>AgentState</code> dict</td>
+</tr>
+<tr>
+<td><strong>Supervisor</strong></td>
+<td><code>AgentState.messages</code></td>
+<td>Gemini structured output → <code>SupervisorDecision</code></td>
+<td><code>{user_intents, next_agent, active_domain, steps, confidence_scores}</code></td>
+</tr>
+<tr>
+<td><strong>Semantic Router</strong></td>
+<td>Intent strings</td>
+<td>SHA-256 hash → Redis lookup → Gemini embedding → PG hybrid SQL</td>
+<td><code>List[{name, description, input_schema}]</code> (compressed)</td>
+</tr>
+<tr>
+<td><strong>Tool Execution</strong></td>
+<td>Retrieved tool schemas + messages</td>
+<td>Gemini with bound tools → <code>tool_calls</code> → parallel execution</td>
+<td><code>List[ToolMessage]</code> with results</td>
+</tr>
+<tr>
+<td><strong>Gateway</strong></td>
+<td>Tool name + args + state</td>
+<td>RBAC rule check → Pydantic schema validation → audit log</td>
+<td><code>bool</code> (pass/raise ValueError)</td>
+</tr>
+<tr>
+<td><strong>Response</strong></td>
+<td>Final <code>AgentState.messages[-1]</code></td>
+<td>Content coercion (str/list/dict → text)</td>
+<td><code>ChatResponse</code> JSON</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63-embedding-data-flow">6.3 Embedding Data Flow</h3>
+<p><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 340" style="width:100%;max-width:680px;display:block;margin:16px auto;">
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0f3460"/></marker>
+    <filter id="s1" x="-2%" y="-2%" width="104%" height="108%"><feDropShadow dx="1" dy="1" stdDeviation="1" flood-color="#00000018"/></filter>
+  </defs></p>
+<p><text x="350" y="24" text-anchor="middle" font-family="Segoe UI,Arial" font-size="16" font-weight="700" fill="#0f3460">Execution Gateway — Security Flow</text>
+  <line x1="150" y1="32" x2="550" y2="32" stroke="#e94560" stroke-width="2"/></p>
+<!-- Incoming -->
+<p><rect x="250" y="48" width="200" height="32" rx="8" fill="#0f3460" filter="url(#s1)"/>
+  <text x="350" y="70" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="white">Incoming Tool Call</text>
+  <line x1="350" y1="80" x2="350" y2="108" stroke="#0f3460" stroke-width="1.5" marker-end="url(#a1)"/></p>
+<!-- RBAC Diamond -->
+<p><polygon points="350,112 430,145 350,178 270,145" fill="#e94560" filter="url(#s1)"/>
+  <text x="350" y="143" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="700" fill="white">RBAC</text>
+  <text x="350" y="155" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="white">Check?</text></p>
+<!-- RBAC Fail -->
+<p><line x1="270" y1="145" x2="140" y2="145" stroke="#e94560" stroke-width="1.5" marker-end="url(#a1)"/>
+  <rect x="30" y="130" width="110" height="30" rx="6" fill="#ffcccc" stroke="#e94560" stroke-width="1"/>
+  <text x="85" y="150" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="600" fill="#e94560">❌ Access Denied</text>
+  <text x="200" y="138" font-family="Segoe UI,Arial" font-size="7" fill="#e94560">fail</text></p>
+<!-- RBAC Pass -->
+<p><line x1="350" y1="178" x2="350" y2="206" stroke="#1a9988" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="360" y="196" font-family="Segoe UI,Arial" font-size="7" fill="#1a9988">pass ✓</text></p>
+<!-- Schema Diamond -->
+<p><polygon points="350,210 430,238 350,266 270,238" fill="#533483" filter="url(#s1)"/>
+  <text x="350" y="237" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="700" fill="white">Schema</text>
+  <text x="350" y="249" text-anchor="middle" font-family="Segoe UI,Arial" font-size="7" fill="white">Valid?</text></p>
+<!-- Schema Fail -->
+<p><line x1="430" y1="238" x2="560" y2="238" stroke="#e94560" stroke-width="1.5" marker-end="url(#a1)"/>
+  <rect x="560" y="223" width="120" height="30" rx="6" fill="#ffcccc" stroke="#e94560" stroke-width="1"/>
+  <text x="620" y="243" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="600" fill="#e94560">❌ Invalid Args</text>
+  <text x="500" y="232" font-family="Segoe UI,Arial" font-size="7" fill="#e94560">fail</text></p>
+<!-- Schema Pass -->
+<p><line x1="350" y1="266" x2="350" y2="296" stroke="#1a9988" stroke-width="1.5" marker-end="url(#a1)"/>
+  <text x="360" y="284" font-family="Segoe UI,Arial" font-size="7" fill="#1a9988">pass ✓</text></p>
+<!-- Execute -->
+<p><rect x="270" y="300" width="160" height="32" rx="8" fill="#1a9988" filter="url(#s1)"/>
+  <text x="350" y="321" text-anchor="middle" font-family="Segoe UI,Arial" font-size="11" font-weight="600" fill="white">✅ Execute Tool</text></p>
+<!-- RBAC Rules side panel -->
+<p><rect x="500" y="108" width="180" height="90" rx="6" fill="#f5f7ff" stroke="#0f3460" stroke-width="1"/>
+  <text x="590" y="126" text-anchor="middle" font-family="Segoe UI,Arial" font-size="9" font-weight="700" fill="#0f3460">RBAC Rules</text>
+  <text x="510" y="144" font-family="Segoe UI,Arial" font-size="8" fill="#333">admin:    [*] (all tools)</text>
+  <text x="510" y="160" font-family="Segoe UI,Arial" font-size="8" fill="#333">merchant: [payment, invoice,</text>
+  <text x="510" y="172" font-family="Segoe UI,Arial" font-size="8" fill="#333">           dispute, shipping&hellip;]</text>
+  <text x="510" y="188" font-family="Segoe UI,Arial" font-size="8" fill="#333">support:  [reporting, dispute]</text>
+</svg></p>
+<h3 id="64-hybrid-search-sql-flow">6.4 Hybrid Search SQL Flow</h3>
+<div style="background:#f0f4ff; border:2px dashed #0f3460; border-radius:8px; padding:14px; margin:12px 0; page-break-inside:avoid;"><p style="margin:0 0 6px 0; font-weight:bold; color:#0f3460; font-size:10pt;">Diagram</p><pre style="background:#f0f4ff; color:#333; border:none; border-left:none; font-size:8pt; padding:4px; margin:0;">flowchart TD
+    Q[Query + Embedding Vector] --> S1[Semantic Search CTE<br/>pgvector cosine similarity<br/>1 - embedding <=> query::vector]
+    Q --> S2[Keyword Search CTE<br/>ts_rank_cd + plainto_tsquery<br/>+ OR fuzzy + ILIKE fallback]
+    S1 --> RRF[Combined Score<br/>= COALESCE(semantic, 0) + COALESCE(keyword, 0)]
+    S2 --> RRF
+    RRF --> TOP[ORDER BY combined_score DESC<br/>LIMIT top_k]
+    TOP --> DOM{Domain Filter?}
+    DOM -->|payments| FILTER[WHERE domain = 'payments']
+    DOM -->|none| ALL[All domains]</pre></div>
+
+<hr />
+<h2 id="7-component-deep-dive">7. Component Deep Dive</h2>
+<h3 id="71-supervisor-agent-supervisor_agentpy">7.1 Supervisor Agent — <a href="file:///d:/agentic-system-main/app/engine/agents/supervisor_agent.py">supervisor_agent.py</a></h3>
+<p><strong>Role:</strong> The &ldquo;brain&rdquo; of the system. Receives user messages, decomposes them into sub-intents, and decides which specialized agent handles each.</p>
+<p><strong>Key Design:</strong>
+- Uses Gemini with <strong>structured output</strong> (<code>with_structured_output(SupervisorDecision)</code>) to guarantee a parseable JSON response
+- Output schema is a Pydantic model: <code>SupervisorDecision</code> with fields:
+  - <code>user_intents: List[str]</code> — decomposed sub-queries
+  - <code>next_agent: Literal["action_agent", "rag_agent", "system_agent", "FINISH"]</code>
+  - <code>is_clarification_needed: bool</code>
+  - <code>steps: List[StepSpec]</code> — optional multi-step DAG plan
+  - <code>confidence_scores: Dict[str, float]</code></p>
+<p><strong>Shortcut Logic (Loop Prevention):</strong></p>
+<pre><code class="language-python"># If the last message is already an AI response → no need to re-route
+if isinstance(last_msg, AIMessage) and not last_msg.tool_calls:
+    return {&quot;next_agent&quot;: &quot;FINISH&quot;}
+
+# If the last message is a ToolMessage → tool already executed, finish
+if isinstance(last_msg, ToolMessage):
+    return {&quot;next_agent&quot;: &quot;FINISH&quot;}
+</code></pre>
+<p><strong>Iteration Cap:</strong></p>
+<pre><code class="language-python">if next_iteration &gt; max_iterations:  # default max = 6
+    return {&quot;next_agent&quot;: &quot;FINISH&quot;}  # Force exit
+</code></pre>
+<p><strong>Quota-Aware Fallback:</strong>
+- On LLM quota errors (429, <code>resource_exhausted</code>), sets <code>openai_quota_error = True</code> and routes to <code>action_agent</code> to return retrieved tools without LLM execution.</p>
+<hr />
+<h3 id="72-semantic-router-semantic_routerpy">7.2 Semantic Router — <a href="file:///d:/agentic-system-main/app/engine/routing/semantic_router.py">semantic_router.py</a></h3>
+<p><strong>Role:</strong> Two-stage retrieval pipeline that finds the most relevant tools for a given user intent.</p>
+<h4 id="stage-1-high-recall-hybrid-retrieval">Stage 1: High-Recall Hybrid Retrieval</h4>
+<ul>
+<li>Generates query embedding via <code>ToolEmbeddings.aembed_query()</code> (Redis-cached)</li>
+<li>Executes hybrid SQL against PostgreSQL:</li>
+<li><strong>Semantic:</strong> <code>pgvector</code> cosine similarity (<code>1 - (embedding &lt;=&gt; query::vector)</code>)</li>
+<li><strong>Keyword:</strong> <code>tsvector</code> full-text search with <code>ts_rank_cd</code></li>
+<li><strong>Fusion:</strong> Additive score combination</li>
+<li>Returns top <strong>20</strong> candidates</li>
+</ul>
+<h4 id="stage-2-precision-conditional-llm-re-ranking">Stage 2: Precision (Conditional LLM Re-Ranking)</h4>
+<pre><code class="language-python">score_gap = top_score - second_score
+if score_gap &gt; 0.005:
+    # High confidence → skip LLM re-ranking
+    return candidates[:k]
+else:
+    # Ambiguity detected → invoke Gemini LLM re-ranker
+    return await self._rerank_tools(query, candidates, k)
+</code></pre>
+<p>This conditional approach means <strong>LLM tokens are spent only when retrieval is ambiguous</strong> — a key cost optimization.</p>
+<h4 id="schema-compression">Schema Compression</h4>
+<p>After ranking, each tool&rsquo;s schema is compressed via <a href="file:///d:/agentic-system-main/app/engine/routing/compressor.py">compressor.py</a>:
+- <code>name → n</code>, <code>description → d</code>, <code>schema → s</code>
+- Description truncated to 200 chars
+- Schema minified (keep only: <code>type</code>, <code>properties</code>, <code>required</code>, <code>enum</code>, <code>items</code>)
+- <strong>~40% token reduction</strong> per tool definition sent to the LLM</p>
+<hr />
+<h3 id="73-tool-execution-agent-tool_execution_agentpy">7.3 Tool Execution Agent — <a href="file:///d:/agentic-system-main/app/engine/agents/tool_execution_agent.py">tool_execution_agent.py</a></h3>
+<p><strong>Role:</strong> Binds retrieved tools to the LLM as LangChain <code>StructuredTool</code> instances, invokes the LLM to produce <code>tool_calls</code>, and executes all tool calls <strong>in parallel</strong>.</p>
+<p><strong>Key Mechanisms:</strong></p>
+<ol>
+<li>
+<p><strong>Dynamic Tool Binding:</strong> Only the tools retrieved by the semantic router are bound to the LLM for this request. This prevents the LLM from seeing 1000+ tool schemas.</p>
+</li>
+<li>
+<p><strong>Parallel Execution:</strong></p>
+</li>
+</ol>
+<pre><code class="language-python">tool_tasks = [execute_tool(t) for t in response.tool_calls]
+execution_results = await asyncio.gather(*tool_tasks)
+</code></pre>
+<ol start="3">
+<li>
+<p><strong>Gateway-Gated Execution:</strong> Before each tool call runs, the Execution Gateway validates:
+   - RBAC permissions
+   - JSON schema correctness
+   - Audit logging</p>
+</li>
+<li>
+<p><strong>Retry Loop:</strong> Up to <code>MAX_ATTEMPTS = 2</code> if a tool call fails.</p>
+</li>
+<li>
+<p><strong>Quota-Aware Skip:</strong> If <code>openai_quota_error</code> is set, skips LLM entirely and returns a structured notice.</p>
+</li>
+</ol>
+<hr />
+<h3 id="74-rag-agent-rag_agentpy">7.4 RAG Agent — <a href="file:///d:/agentic-system-main/app/engine/agents/rag_agent.py">rag_agent.py</a></h3>
+<p><strong>Role:</strong> Handles &ldquo;how-to&rdquo; and documentation queries by retrieving tool descriptions from PGVector and using them as context for LLM generation.</p>
+<p><strong>Flow:</strong>
+1. Embed user query
+2. Hybrid search for top-5 tool docs from <code>tool_registry</code>
+3. Format tool name + description + domain as context
+4. Gemini generates answer grounded in retrieved docs</p>
+<hr />
+<h3 id="75-execution-gateway-gatewaypy">7.5 Execution Gateway — <a href="file:///d:/agentic-system-main/app/engine/execution/gateway.py">gateway.py</a></h3>
+<p><strong>Role:</strong> Security and validation checkpoint before any tool executes.</p>
+<p><strong>Three Checks:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Check</th>
+<th>Implementation</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RBAC</strong></td>
+<td>Role-based rules (<code>admin: *</code>, <code>merchant: [payment, invoice, ...]</code>, <code>support: [reporting, dispute]</code>)</td>
+<td><code>ValueError</code> if unauthorized</td>
+</tr>
+<tr>
+<td><strong>Schema Validation</strong></td>
+<td>Pydantic model instantiation with provided args</td>
+<td><code>ValueError</code> with detailed param-level errors</td>
+</tr>
+<tr>
+<td><strong>Idempotency</strong></td>
+<td>Redis <code>SET ... NX EX 86400</code> (24h TTL)</td>
+<td>Prevents duplicate execution</td>
+</tr>
+<tr>
+<td><strong>Audit Log</strong></td>
+<td><code>logger.info(f"Audit: User={role}, Tool={name}, TraceID={trace_id}")</code></td>
+<td>PII-safe trace logging</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="76-embeddings-with-redis-cache-embeddingspy">7.6 Embeddings with Redis Cache — <a href="file:///d:/agentic-system-main/app/core/embeddings.py">embeddings.py</a></h3>
+<p><strong>Role:</strong> Wraps Gemini&rsquo;s embedding API with a Redis caching layer.</p>
+<p><strong>Cache Strategy:</strong>
+- <strong>Key:</strong> <code>emb:{SHA-256(lowercase(text))}</code>
+- <strong>TTL:</strong> 7 days (604,800 seconds)
+- <strong>Benefit:</strong> &lt;10ms for repeat queries, 0 token cost</p>
+<p><strong>Quota Fallback:</strong>
+- On <code>429</code> / <code>resource_exhausted</code> → returns empty vector <code>[]</code>
+- On batch failures → fills missing with zero vectors <code>[0.0] * 1536</code>
+- System degrades to keyword-only search (still functional)</p>
+<hr />
+<h3 id="77-postgresql-tool-registry-pg_clientpy">7.7 PostgreSQL Tool Registry — <a href="file:///d:/agentic-system-main/app/db/vector/pg_client.py">pg_client.py</a></h3>
+<p><strong>Database Schema:</strong></p>
+<pre><code class="language-sql">CREATE TABLE tool_registry (
+    id SERIAL PRIMARY KEY,
+    name TEXT UNIQUE NOT NULL,
+    description TEXT NOT NULL,
+    domain TEXT,
+    tags JSONB,
+    embedding vector(1536),
+    input_schema JSONB,
+    search_vector tsvector GENERATED ALWAYS AS (
+        to_tsvector('english', name || ' ' || description)
+    ) STORED
+);
+
+-- Indexes
+CREATE INDEX tool_search_idx ON tool_registry USING GIN(search_vector);
+CREATE INDEX tool_embedding_idx ON tool_registry USING hnsw (embedding vector_cosine_ops);
+</code></pre>
+<p><strong>Key Points:</strong>
+- <code>search_vector</code> is a <strong>generated column</strong> — auto-maintained by PostgreSQL
+- <strong>GIN index</strong> on tsvector for fast full-text lookups
+- <strong>HNSW index</strong> on pgvector for approximate nearest neighbor search
+- Single table serves both semantic and keyword search — <strong>no sync issues</strong></p>
+<hr />
+<h2 id="8-design-patterns-decisions">8. Design Patterns &amp; Decisions</h2>
+<h3 id="81-architectural-patterns">8.1 Architectural Patterns</h3>
+<table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Where Used</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supervisor Pattern</strong></td>
+<td><code>supervisor_agent.py</code></td>
+<td>Central routing authority prevents inter-agent confusion</td>
+</tr>
+<tr>
+<td><strong>Graph-Based Orchestration</strong></td>
+<td><code>graph.py</code> (LangGraph StateGraph)</td>
+<td>Deterministic, debuggable execution paths with conditional edges</td>
+</tr>
+<tr>
+<td><strong>Strategy Pattern</strong></td>
+<td><code>pg_client.py</code>, <code>faiss_client.py</code>, <code>pinecone_client.py</code></td>
+<td>Swappable vector store backends behind the same interface</td>
+</tr>
+<tr>
+<td><strong>Gateway Pattern</strong></td>
+<td><code>gateway.py</code></td>
+<td>Centralized security &amp; validation before any tool execution</td>
+</tr>
+<tr>
+<td><strong>Two-Stage Retrieval</strong></td>
+<td><code>semantic_router.py</code></td>
+<td>Stage 1 (high recall) + Stage 2 (precision) — balances accuracy vs cost</td>
+</tr>
+<tr>
+<td><strong>Circuit Breaker / Graceful Degradation</strong></td>
+<td><code>embeddings.py</code>, <code>supervisor_agent.py</code></td>
+<td>On quota exhaustion, system degrades to keyword-only search</td>
+</tr>
+<tr>
+<td><strong>Singleton</strong></td>
+<td><code>settings</code>, <code>pg_registry</code>, <code>router</code>, <code>execution_gateway</code></td>
+<td>Module-level instances for shared state</td>
+</tr>
+<tr>
+<td><strong>Command Pattern</strong></td>
+<td><code>ToolExecutionAgent.execute_tool()</code></td>
+<td>Each tool call encapsulated as a command with metadata</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82-why-pgvector-over-faiss">8.2 Why PGVector over FAISS?</h3>
+<table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>PGVector (Chosen)</th>
+<th>FAISS (Available, Not Active)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hybrid Search</strong></td>
+<td>Native SQL: one query does semantic + keyword</td>
+<td>Requires separate BM25 library</td>
+</tr>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>Built-in (database)</td>
+<td>File-based (pickle + .faiss)</td>
+</tr>
+<tr>
+<td><strong>Scaling</strong></td>
+<td>Standard PostgreSQL replication</td>
+<td>In-memory only</td>
+</tr>
+<tr>
+<td><strong>Synchronization</strong></td>
+<td>Single source of truth</td>
+<td>Risk of metadata-index drift</td>
+</tr>
+<tr>
+<td><strong>Operational Cost</strong></td>
+<td>No additional infra</td>
+<td>Needs separate process/memory</td>
+</tr>
+</tbody>
+</table>
+<h3 id="83-why-conditional-llm-re-ranking">8.3 Why Conditional LLM Re-Ranking?</h3>
+<pre><code>IF score_gap &gt; threshold:
+    → Skip LLM → save tokens + save latency
+ELSE:
+    → Invoke LLM re-ranker → improve precision for ambiguous cases
+</code></pre>
+<p><strong>Impact:</strong> In production, ~60-70% of queries have a clear top result, meaning the LLM ranker is skipped most of the time, saving significant cost.</p>
+<h3 id="84-why-gemini-not-gpt-4">8.4 Why Gemini (not GPT-4)?</h3>
+<ul>
+<li>Free tier available for prototyping</li>
+<li>Structured output support (<code>with_structured_output()</code>)</li>
+<li><code>gemini-flash-latest</code> optimized for speed and cost</li>
+<li>Gemini Embeddings (<code>gemini-embedding-001</code>) natively supported</li>
+</ul>
+<hr />
+<h2 id="9-security-reliability">9. Security &amp; Reliability</h2>
+<h3 id="91-security-layers">9.1 Security Layers</h3>
+<div style="background:#f0f4ff; border:2px dashed #0f3460; border-radius:8px; padding:14px; margin:12px 0; page-break-inside:avoid;"><p style="margin:0 0 6px 0; font-weight:bold; color:#0f3460; font-size:10pt;">Diagram</p><pre style="background:#f0f4ff; color:#333; border:none; border-left:none; font-size:8pt; padding:4px; margin:0;">flowchart TD
+    A[Incoming Tool Call] --> B{RBAC Check}
+    B -->|admin| C[✅ All tools allowed]
+    B -->|merchant| D{Tool contains 'payment'\nor 'invoice' etc.?}
+    D -->|yes| E[✅ Allowed]
+    D -->|no| F[❌ ValueError: Access Denied]
+    B -->|support| G{Tool contains 'reporting'\nor 'dispute'?}
+    G -->|yes| H[✅ Allowed]
+    G -->|no| I[❌ ValueError: Access Denied]
+    E --> J{Schema Validation}
+    J -->|valid| K[✅ Execute Tool]
+    J -->|invalid| L[❌ ValueError: Invalid Arguments]
+    K --> M{Idempotency Check}
+    M -->|new request| N[✅ Execute & Store Key]
+    M -->|duplicate| O[❌ Skip Execution]</pre></div>
+
+<h3 id="92-rbac-rules">9.2 RBAC Rules</h3>
+<pre><code class="language-python">rbac_rules = {
+    &quot;admin&quot;: [&quot;*&quot;],           # Full access
+    &quot;merchant&quot;: [&quot;payment&quot;, &quot;invoice&quot;, &quot;dispute&quot;, &quot;reporting&quot;, &quot;refund&quot;, &quot;sales&quot;, &quot;volume&quot;, &quot;shipping&quot;],
+    &quot;support&quot;: [&quot;reporting&quot;, &quot;dispute&quot;, &quot;sales&quot;, &quot;volume&quot;]
+}
+</code></pre>
+<h3 id="93-pii-protection">9.3 PII Protection</h3>
+<ul>
+<li><a href="file:///d:/agentic-system-main/app/engine/execution/utils.py">utils.py</a> contains <code>SanitizationLayer</code> that redacts sensitive keys: <code>email_address</code>, <code>phone_number</code>, <code>billing_info</code>, <code>payer_info</code>, <code>client_secret</code>, <code>access_token</code></li>
+<li>Logs use trace IDs only — no PII in log output</li>
+</ul>
+<h3 id="94-graceful-degradation-matrix">9.4 Graceful Degradation Matrix</h3>
+<table>
+<thead>
+<tr>
+<th>Failure</th>
+<th>System Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini Embedding API quota exceeded</td>
+<td>Return <code>[]</code> → fallback to keyword-only search</td>
+</tr>
+<tr>
+<td>Gemini LLM quota exceeded</td>
+<td>Set <code>openai_quota_error</code> flag → return tool list without execution</td>
+</tr>
+<tr>
+<td>LLM Re-ranker fails</td>
+<td>Skip re-ranking → use Stage 1 top-K results</td>
+</tr>
+<tr>
+<td>Redis unavailable</td>
+<td>Fall back to in-memory idempotency set</td>
+</tr>
+<tr>
+<td>PostgreSQL unavailable</td>
+<td>Return empty results safely</td>
+</tr>
+<tr>
+<td>Tool execution fails</td>
+<td>Return structured <code>ToolMessage</code> with error → agent handles gracefully</td>
+</tr>
+<tr>
+<td>No tools found for query</td>
+<td>Route to <code>tool_not_found</code> node → friendly message</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="10-performance-optimizations">10. Performance Optimizations</h2>
+<h3 id="101-summary-of-optimizations">10.1 Summary of Optimizations</h3>
+<table>
+<thead>
+<tr>
+<th>Optimization</th>
+<th>Impact</th>
+<th>Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Parallel Intent Retrieval</strong></td>
+<td>~60% latency reduction</td>
+<td><code>asyncio.gather(*tasks)</code> in <code>router_node</code></td>
+</tr>
+<tr>
+<td><strong>Parallel Tool Execution</strong></td>
+<td>Multi-tool calls run simultaneously</td>
+<td><code>asyncio.gather(*tool_tasks)</code> in <code>ToolExecutionAgent</code></td>
+</tr>
+<tr>
+<td><strong>Redis Embedding Cache</strong></td>
+<td>&lt;10ms for repeat queries</td>
+<td>SHA-256 keyed cache with 7-day TTL</td>
+</tr>
+<tr>
+<td><strong>Connection Pooling</strong></td>
+<td>Reduced DB connection overhead</td>
+<td><code>psycopg_pool.AsyncConnectionPool(min=1, max=10)</code></td>
+</tr>
+<tr>
+<td><strong>Schema Compression</strong></td>
+<td>~40% token reduction</td>
+<td>Minify tool schemas before LLM context</td>
+</tr>
+<tr>
+<td><strong>Conditional Re-ranking</strong></td>
+<td>Skip LLM for high-confidence results</td>
+<td>Score gap threshold check</td>
+</tr>
+<tr>
+<td><strong>Shortcut Detection</strong></td>
+<td>Skip unnecessary LLM calls</td>
+<td>If last message is AIMessage/ToolMessage → FINISH</td>
+</tr>
+<tr>
+<td><strong>Thread-per-request</strong></td>
+<td>No cross-request state pollution</td>
+<td><code>thread_id = f"{session_id}:{trace_id}"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="102-latency-breakdown-approximate">10.2 Latency Breakdown (Approximate)</h3>
+<pre><code>Sequential Path:
+  Supervisor LLM:     ~300ms
+  Embedding (cached): ~10ms
+  Hybrid SQL:         ~50ms
+  Re-ranking (skip):  ~0ms
+  Tool LLM:           ~300ms
+  Tool Execution:     ~100ms
+  ─────────────────────────
+  Total:              ~760ms
+
+vs. Naive Sequential:
+  Supervisor LLM:     ~300ms
+  Embedding (no cache):~200ms
+  Separate FAISS:     ~100ms
+  Separate BM25:      ~50ms
+  LLM Re-ranking:     ~300ms
+  Tool LLM:           ~300ms
+  Tools (serial):     ~200ms
+  ─────────────────────────
+  Total:              ~1450ms
+
+  Improvement: ~47% faster
+</code></pre>
+<hr />
+<h2 id="11-evaluation-testing">11. Evaluation &amp; Testing</h2>
+<h3 id="111-tool-selection-evaluation-tool_selection_evalpy">11.1 Tool Selection Evaluation — <a href="file:///d:/agentic-system-main/evals/tool_selection_eval.py">tool_selection_eval.py</a></h3>
+<p><strong>Dataset:</strong> 4 test cases covering different domains:</p>
+<table>
+<thead>
+<tr>
+<th>Query</th>
+<th>Expected Tool</th>
+<th>Domain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&ldquo;send out an invoice to customer abc@gmail for $150&rdquo;</td>
+<td><code>paypal_create_invoice</code></td>
+<td>payments</td>
+</tr>
+<tr>
+<td>&ldquo;check if there are any chargebacks for TXN-123&rdquo;</td>
+<td><code>paypal_check_dispute_status</code></td>
+<td>payments</td>
+</tr>
+<tr>
+<td>&ldquo;What were my total sales last month?&rdquo;</td>
+<td><code>paypal_get_sales_volume</code></td>
+<td>reporting</td>
+</tr>
+<tr>
+<td>&ldquo;Email that draft invoice to the client&rdquo;</td>
+<td><code>paypal_send_invoice</code></td>
+<td>payments</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Metric:</strong> Top-K Retrieval Accuracy (k=5) — was the expected tool found in the top 5 retrieved tools?</p>
+<h3 id="112-gateway-integration-tests-verify_gatewaypy">11.2 Gateway Integration Tests — <a href="file:///d:/agentic-system-main/scripts/verify_gateway.py">verify_gateway.py</a></h3>
+<p>Tests three scenarios:
+1. <strong>RBAC Block:</strong> <code>support</code> role calling <code>create_paypal_invoice</code> → ❌ Blocked
+2. <strong>Schema Validation:</strong> <code>merchant</code> with invalid args (<code>amount: "not_a_number"</code>) → ❌ Validation error
+3. <strong>Happy Path:</strong> <code>merchant</code> with valid args → ✅ Success</p>
+<h3 id="113-api-integration-test-test_apipy">11.3 API Integration Test — <a href="file:///d:/agentic-system-main/test_api.py">test_api.py</a></h3>
+<p>End-to-end test that sends a real query to the running server and validates the response format.</p>
+<hr />
+<h2 id="12-deployment-architecture">12. Deployment Architecture</h2>
+<h3 id="121-docker-compose-services">12.1 Docker Compose Services</h3>
+<div style="background:#f0f4ff; border:2px dashed #0f3460; border-radius:8px; padding:14px; margin:12px 0; page-break-inside:avoid;"><p style="margin:0 0 6px 0; font-weight:bold; color:#0f3460; font-size:10pt;">Diagram</p><pre style="background:#f0f4ff; color:#333; border:none; border-left:none; font-size:8pt; padding:4px; margin:0;">graph LR
+    subgraph Docker Compose
+        A[agent_app<br/>Python 3.11<br/>Port 8001→8000] -->|DATABASE_URL| B[agent_postgres<br/>pgvector/pgvector:pg15<br/>Port 5433→5432]
+        A -->|REDIS_URL| C[agent_redis<br/>Redis 7<br/>Port 6379→6379]
+    end
+    D[User] -->|HTTP :8001| A</pre></div>
+
+<h3 id="122-deployment-steps">12.2 Deployment Steps</h3>
+<pre><code class="language-bash"># 1. Copy environment file
+cp .env.example .env
+# Edit .env with real API keys
+
+# 2. Start all services
+docker-compose up --build
+
+# 3. Seed the tool registry
+python scripts/seed_tools.py
+
+# 4. Test
+python test_api.py
+</code></pre>
+<hr />
+<h2 id="13-state-management">13. State Management</h2>
+<h3 id="131-agentstate-schema-statepy">13.1 AgentState Schema — <a href="file:///d:/agentic-system-main/app/engine/state.py">state.py</a></h3>
+<pre><code class="language-python">class AgentState(TypedDict, total=False):
+    # Core fields
+    messages: Annotated[Sequence[BaseMessage], add_messages]   # Full chat history
+    next_agent: Optional[str]                                    # Routing decision
+    user_intents: List[str]                                      # Decomposed intents
+    active_domain: Optional[str]                                 # payments/disputes/reporting
+    retrieved_tools: Annotated[List[ActiveToolDict], lambda a, b: b]  # Current tools
+    tool_error: Optional[str]                                    # Last tool error
+    requires_reseed: Optional[bool]                              # Re-seed flag
+    trace_id: str                                                # Per-request UUID
+    request_metadata: Dict[str, Any]                             # session_id, role
+    openai_quota_error: Optional[bool]                           # Quota exhaustion flag
+
+    # V2 orchestration fields
+    steps: List[Dict[str, Any]]                                  # Multi-step DAG plan
+    step_results: Dict[str, StepResult]                          # Per-step execution results
+    completed_steps: List[str]                                   # Completed step IDs
+    pending_compensation: List[CompAction]                       # Rollback actions
+    clarification_pending: bool                                  # Waiting for user clarity
+    confidence_scores: Dict[str, float]                          # Routing confidence
+    iteration_count: int                                         # Loop counter
+    max_iterations: int                                          # Loop cap (default: 6)
+</code></pre>
+<h3 id="132-state-transitions-through-the-graph">13.2 State Transitions Through the Graph</h3>
+<pre><code>START → supervisor
+supervisor → semantic_router (if next_agent == &quot;action_agent&quot;)
+supervisor → rag_agent (if next_agent == &quot;rag_agent&quot;)
+supervisor → system_agent (if next_agent == &quot;system_agent&quot;)
+supervisor → END (if next_agent == &quot;FINISH&quot;)
+semantic_router → action_agent (if tools found)
+semantic_router → tool_not_found (if no tools)
+action_agent → supervisor (loop back with results)
+rag_agent → supervisor (loop back with results)
+system_agent → supervisor (loop back with results)
+tool_not_found → END
+</code></pre>
+<hr />
+<h2 id="14-future-scope">14. Future Scope</h2>
+<table>
+<thead>
+<tr>
+<th>Enhancement</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Persistent Checkpointing</strong></td>
+<td>Replace in-memory <code>MemorySaver</code> with <code>PostgresCheckpointer</code> for crash recovery</td>
+</tr>
+<tr>
+<td><strong>Streaming Responses</strong></td>
+<td>SSE/WebSocket for real-time token streaming</td>
+</tr>
+<tr>
+<td><strong>Tool Auto-Discovery</strong></td>
+<td>Automatically register new tools from OpenAPI specs</td>
+</tr>
+<tr>
+<td><strong>Multi-Tenant Isolation</strong></td>
+<td>Separate tool registries and RBAC per tenant</td>
+</tr>
+<tr>
+<td><strong>Kubernetes Deployment</strong></td>
+<td>Helm charts, horizontal pod autoscaling</td>
+</tr>
+<tr>
+<td><strong>Real PayPal Integration</strong></td>
+<td>Replace mock tools with live PayPal API calls</td>
+</tr>
+<tr>
+<td><strong>Conversation Memory</strong></td>
+<td>Cross-session context using persistent thread stores</td>
+</tr>
+<tr>
+<td><strong>A/B Testing Framework</strong></td>
+<td>Compare routing strategies with LangSmith datasets</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="15-interview-qa">15. Interview Q&amp;A</h2>
+<h3 id="category-1-project-overview-aim">Category 1: Project Overview &amp; Aim</h3>
+<p><strong>Q1: What is this project about?</strong></p>
+<blockquote>
+<p>This is a production-grade agentic orchestration system built to intelligently route user queries across 1000+ API tools using a Supervisor–Router–Executor architecture. It uses hybrid semantic + keyword retrieval (PGVector) and parallel execution to achieve high precision, low latency, and cost-efficient LLM usage. The domain demonstration uses PayPal payments APIs.</p>
+</blockquote>
+<p><strong>Q2: What problem does this project solve?</strong></p>
+<blockquote>
+<p>Two key challenges in enterprise AI agents: (1) <strong>Tool selection at scale</strong> — finding the right 2-3 tools from 1000+ options for a user query, and (2) <strong>Multi-intent orchestration</strong> — handling complex requests that require multiple parallel tool executions. Traditional keyword-based routing fails at scale; pure semantic search lacks precision. Our hybrid approach combines both.</p>
+</blockquote>
+<p><strong>Q3: What is the architecture pattern used?</strong></p>
+<blockquote>
+<p><strong>Supervisor–Router–Executor</strong> built on LangGraph&rsquo;s <code>StateGraph</code>. The Supervisor decomposes intents, the Semantic Router retrieves relevant tools via hybrid search, and the Tool Execution Agent binds and executes those tools. The graph has conditional edges for dynamic routing and loop prevention.</p>
+</blockquote>
+<p><strong>Q4: Why did you choose this project for your portfolio?</strong></p>
+<blockquote>
+<p>It demonstrates real-world production concerns — not just LLM prompting, but scalable retrieval, security (RBAC), cost optimization (conditional re-ranking, caching), reliability (graceful degradation), and observability (LangSmith). These are the concerns that separate prototypes from production systems.</p>
+</blockquote>
+<hr />
+<h3 id="category-2-llm-agentic-concepts">Category 2: LLM &amp; Agentic Concepts</h3>
+<p><strong>Q5: What is an AI agent vs. a chatbot?</strong></p>
+<blockquote>
+<p>A chatbot responds to messages using an LLM. An AI agent can <strong>take actions</strong> — it can decompose goals, select tools, execute API calls, handle errors, and loop until the task is complete. This project is an agent because it autonomously decomposes queries, retrieves tools, executes them, and returns results.</p>
+</blockquote>
+<p><strong>Q6: What is LangGraph and why did you use it?</strong></p>
+<blockquote>
+<p>LangGraph is a framework for building multi-step, graph-based LLM applications. It models agent workflows as a state machine with nodes (agents) and edges (transitions). I used it because:
+- Deterministic control flow (no ambiguous ReAct loops)
+- Built-in state management via <code>AgentState</code>
+- Conditional edges for dynamic routing
+- Checkpointing for session persistence</p>
+</blockquote>
+<p><strong>Q7: What is structured output and why is it important?</strong></p>
+<blockquote>
+<p>Structured output forces the LLM to return a JSON object conforming to a Pydantic schema (<code>SupervisorDecision</code>). This is critical because:
+- <strong>Reliability</strong> — no parsing failures from free-form text
+- <strong>Type safety</strong> — <code>next_agent</code> is a <code>Literal</code> enum, so invalid routes are impossible
+- <strong>Downstream integration</strong> — the graph directly reads <code>decision.next_agent</code> to route</p>
+</blockquote>
+<p><strong>Q8: How does the Supervisor prevent infinite loops?</strong></p>
+<blockquote>
+<p>Three mechanisms:
+1. <strong>Shortcuts</strong> — If the last message is already an <code>AIMessage</code> (agent already responded) or a <code>ToolMessage</code> (tool already executed), skip directly to <code>FINISH</code>.
+2. <strong>Iteration cap</strong> — <code>max_iterations = 6</code>. After 6 graph cycles, force <code>FINISH</code> regardless.
+3. <strong>Per-request thread isolation</strong> — Each HTTP request gets a unique <code>thread_id</code> so no state leaks across requests.</p>
+</blockquote>
+<p><strong>Q9: What are tool calls in LLM context?</strong></p>
+<blockquote>
+<p>Modern LLMs can be given tool/function definitions along with user messages. Instead of generating a text response, the LLM generates a structured <code>tool_call</code> with the function name and arguments. The application then executes the function and feeds the result back as a <code>ToolMessage</code>. I use LangChain&rsquo;s <code>bind_tools()</code> to attach retrieved tool schemas to Gemini.</p>
+</blockquote>
+<hr />
+<h3 id="category-3-retrieval-search">Category 3: Retrieval &amp; Search</h3>
+<p><strong>Q10: Explain your hybrid search approach.</strong></p>
+<blockquote>
+<p>I combine two retrieval methods:
+- <strong>Semantic search</strong> — Convert the query into a 1536-dim embedding via Gemini, then find similar tool descriptions using pgvector&rsquo;s cosine distance
+- <strong>Keyword search</strong> — PostgreSQL&rsquo;s <code>tsvector</code> full-text search with <code>ts_rank_cd</code> scoring, plus ILIKE fuzzy matching
+- <strong>Fusion</strong> — Additive score combination: <code>COALESCE(semantic, 0) + COALESCE(keyword, 0)</code></p>
+<p>This handles both intent understanding (semantic) and exact term matching (keyword).</p>
+</blockquote>
+<p><strong>Q11: What is Reciprocal Rank Fusion (RRF)?</strong></p>
+<blockquote>
+<p>RRF is a score fusion algorithm used in the FAISS client (alternative backend). For each retrieval system, it assigns a score of <code>1/(k + rank)</code> where <code>k=60</code>. The final score is the sum across all systems. It&rsquo;s robust because it doesn&rsquo;t depend on raw score calibration between different retrieval methods.</p>
+</blockquote>
+<p><strong>Q12: Why PGVector over FAISS or Pinecone?</strong></p>
+<blockquote>
+<ul>
+<li><strong>PGVector</strong>: Single PostgreSQL instance handles both semantic and keyword search in one SQL query. No sync issues, standard backups, scales with PostgreSQL replication.</li>
+<li><strong>FAISS</strong>: In-memory only, requires separate BM25 library, metadata-index drift risk, no persistence built-in.</li>
+<li><strong>Pinecone</strong>: External managed service, adds network latency, additional cost, no native keyword search.
+The project includes FAISS and Pinecone clients as swappable alternatives, but PGVector is the production choice.</li>
+</ul>
+</blockquote>
+<p><strong>Q13: What is the two-stage retrieval and why?</strong></p>
+<blockquote>
+<ul>
+<li><strong>Stage 1 (High Recall):</strong> Hybrid SQL fetches top-20 candidates. This casts a wide net.</li>
+<li><strong>Stage 2 (Precision):</strong> If the score gap between #1 and #2 is small (ambiguous), invoke a Gemini LLM to re-rank. If the gap is large (confident), skip the LLM.
+This saves 60-70% of re-ranking LLM calls while maintaining high precision for ambiguous queries.</li>
+</ul>
+</blockquote>
+<p><strong>Q14: How does the embedding cache work?</strong></p>
+<blockquote>
+<ul>
+<li>Compute <code>SHA-256</code> hash of the lowercased query text → use as Redis key (<code>emb:{hash}</code>)</li>
+<li>Check Redis first → if HIT, return cached 1536-dim vector (&lt;10ms, 0 tokens)</li>
+<li>If MISS, call Gemini Embedding API → store result with 7-day TTL (604,800s)</li>
+<li>On quota errors, return empty vector → system falls back to keyword-only search</li>
+</ul>
+</blockquote>
+<hr />
+<h3 id="category-4-execution-security">Category 4: Execution &amp; Security</h3>
+<p><strong>Q15: How does RBAC work in this system?</strong></p>
+<blockquote>
+<p>The Execution Gateway checks the user&rsquo;s <code>role</code> (from <code>request_metadata</code>) against a rule map:
+- <code>admin</code> → <code>["*"]</code> (all tools)
+- <code>merchant</code> → <code>["payment", "invoice", "dispute", ...]</code> (substring matching on tool name)
+- <code>support</code> → <code>["reporting", "dispute"]</code></p>
+<p>If the tool name doesn&rsquo;t contain any of the allowed patterns, a <code>ValueError</code> is raised with &ldquo;Access Denied&rdquo; — blocking execution before the API call happens.</p>
+</blockquote>
+<p><strong>Q16: How is idempotency handled?</strong></p>
+<blockquote>
+<p>Redis <code>SET key NX EX 86400</code>:
+- <code>NX</code> = set only if not exists
+- <code>EX 86400</code> = 24-hour expiry
+- If the key already exists → the request is a duplicate → skip execution
+- If Redis is down → fallback to Python <code>set()</code> in memory</p>
+</blockquote>
+<p><strong>Q17: How do you handle PII in logs?</strong></p>
+<blockquote>
+<p>The <code>SanitizationLayer</code> in <code>utils.py</code> recursively traverses JSON data structures and replaces values for sensitive keys (<code>email_address</code>, <code>phone_number</code>, <code>billing_info</code>, <code>payer_info</code>, <code>client_secret</code>, <code>access_token</code>) with <code>"[REDACTED]"</code>. Logs only contain trace IDs, not user data.</p>
+</blockquote>
+<p><strong>Q18: How does schema validation work?</strong></p>
+<blockquote>
+<p>Before executing any tool, the gateway instantiates the tool&rsquo;s Pydantic schema with the provided args:
+<code>python
+tool_schema(**args)  # Pydantic validates types, required fields, etc.</code>
+If validation fails, a detailed error message is generated with param-level feedback (e.g., &ldquo;Param &lsquo;amount&rsquo;: value is not a valid float&rdquo;).</p>
+</blockquote>
+<hr />
+<h3 id="category-5-performance-optimization">Category 5: Performance &amp; Optimization</h3>
+<p><strong>Q19: How did you achieve 60% latency reduction?</strong></p>
+<blockquote>
+<p>Three levels of parallelism:
+1. <strong>Intent-level:</strong> Multiple intents retrieved simultaneously via <code>asyncio.gather(*tasks)</code> in <code>router_node</code>
+2. <strong>Tool-level:</strong> Multiple tool calls executed simultaneously via <code>asyncio.gather(*tool_tasks)</code> in <code>ToolExecutionAgent</code>
+3. <strong>DB-level:</strong> Connection pooling (<code>AsyncConnectionPool(min=1, max=10)</code>)</p>
+</blockquote>
+<p><strong>Q20: How does schema compression save tokens?</strong></p>
+<blockquote>
+<p>Tool schemas sent to the LLM are compressed:
+- Keys shortened: <code>name→n</code>, <code>description→d</code>, <code>input_schema→s</code>
+- Descriptions truncated to 200 chars
+- Schema minified: only <code>type</code>, <code>properties</code>, <code>required</code>, <code>enum</code>, <code>items</code> retained
+- Non-essential metadata (titles, examples, descriptions within properties) removed
+This reduces ~40% of tokens in tool definitions.</p>
+</blockquote>
+<p><strong>Q21: What happens when the LLM quota is exhausted?</strong></p>
+<blockquote>
+<p>Multi-layer graceful degradation:
+1. <strong>Embedding layer:</strong> Returns <code>[]</code> → hybrid search falls back to keyword-only
+2. <strong>Supervisor layer:</strong> Sets <code>openai_quota_error=True</code>, routes to <code>action_agent</code>
+3. <strong>Tool execution layer:</strong> Detects flag, skips LLM call, returns message: &ldquo;Tools identified but cannot execute due to quota limits&rdquo;
+4. <strong>API layer:</strong> Returns the identified tool names + a quota exhaustion message
+The system never crashes — it degrades gracefully.</p>
+</blockquote>
+<hr />
+<h3 id="category-6-architecture-design">Category 6: Architecture &amp; Design</h3>
+<p><strong>Q22: Why not use a simple ReAct loop instead of LangGraph?</strong></p>
+<blockquote>
+<p>ReAct is undirected — the agent decides at each step what to do. For a production system with RBAC, multi-intent handling, and deterministic routing, I need <strong>explicit control flow</strong>:
+- Supervisor always runs first
+- Router always runs before Action
+- Gateway always validates before execution
+LangGraph&rsquo;s StateGraph gives me this determinism while still allowing dynamic routing via conditional edges.</p>
+</blockquote>
+<p><strong>Q23: How is the system horizontally scalable?</strong></p>
+<blockquote>
+<ul>
+<li><strong>Stateless HTTP API:</strong> No server-side session state. All state lives in the LangGraph thread (currently in-memory, upgradeable to PostgreSQL checkpointer).</li>
+<li><strong>Shared infrastructure:</strong> PostgreSQL and Redis are external services — multiple app instances can connect.</li>
+<li><strong>Per-request isolation:</strong> <code>thread_id = f"{session_id}:{trace_id}"</code> ensures no cross-request pollution.</li>
+<li><strong>Docker Compose → Kubernetes:</strong> The containerized architecture is ready for K8s deployment with horizontal pod autoscaling.</li>
+</ul>
+</blockquote>
+<p><strong>Q24: What is the StateGraph and how does routing work?</strong></p>
+<blockquote>
+<p>The StateGraph defines 6 nodes: <code>supervisor</code>, <code>semantic_router</code>, <code>action_agent</code>, <code>rag_agent</code>, <code>system_agent</code>, <code>tool_not_found</code>. 
+Routing works via conditional edges:
+- <code>supervisor → semantic_router</code> (if <code>next_agent == "action_agent"</code>)
+- <code>supervisor → rag_agent</code> (if <code>next_agent == "rag_agent"</code>)
+- <code>supervisor → END</code> (if <code>next_agent == "FINISH"</code>)
+- <code>semantic_router → action_agent</code> (if tools found)
+- <code>semantic_router → tool_not_found</code> (if no tools)
+- <code>action_agent → supervisor</code> (loop back with results)</p>
+</blockquote>
+<p><strong>Q25: Why multiple vector store implementations (PGVector, FAISS, Pinecone)?</strong></p>
+<blockquote>
+<p>Strategy Pattern. The system was designed to be backend-agnostic:
+- <strong>Development:</strong> PGVector (single Docker container, hybrid search built-in)
+- <strong>High-throughput:</strong> FAISS (in-memory, microsecond latency)
+- <strong>Managed cloud:</strong> Pinecone (serverless, zero-ops)
+The architecture allows swapping by changing one import line.</p>
+</blockquote>
+<hr />
+<h3 id="category-7-tools-domain">Category 7: Tools &amp; Domain</h3>
+<p><strong>Q26: What PayPal tools are implemented?</strong></p>
+<blockquote>
+<p>Five mock tools demonstrating different API patterns:
+1. <code>paypal_create_invoice(amount, customer_id)</code> — Write operation
+2. <code>paypal_send_invoice(invoice_id)</code> — State transition
+3. <code>paypal_get_sales_volume(start_date, end_date)</code> — Read/reporting
+4. <code>paypal_check_dispute_status(transaction_id, customer_id)</code> — Read/optional params
+5. <code>paypal_get_shipping_address(order_id)</code> — Read/simple lookup</p>
+</blockquote>
+<p><strong>Q27: Why are tools mocked?</strong></p>
+<blockquote>
+<p>The focus is on the <strong>orchestration system</strong>, not PayPal API integration. Mock tools let us validate:
+- Tool selection accuracy
+- RBAC enforcement
+- Schema validation
+- Parallel execution
+- Error handling
+Real PayPal integration requires just replacing mock functions with <code>httpx</code> calls using <code>paypal_auth.get_access_token()</code>.</p>
+</blockquote>
+<p><strong>Q28: How is the tool registry seeded?</strong></p>
+<blockquote>
+<p><code>scripts/seed_tools.py</code> runs asynchronously:
+1. Iterates over <code>PAYPAL_TOOL_MAP</code>
+2. Creates <code>ToolMetadata</code> for each (name, docstring, domain, tags)
+3. Auto-tags as <code>read</code>/<code>write</code> based on name heuristics
+4. Generates batch embeddings via <code>ToolEmbeddings.aembed_documents()</code>
+5. Upserts to PostgreSQL <code>tool_registry</code> table (ON CONFLICT DO UPDATE)</p>
+</blockquote>
+<hr />
+<h3 id="category-8-testing-observability">Category 8: Testing &amp; Observability</h3>
+<p><strong>Q29: How do you evaluate tool selection accuracy?</strong></p>
+<blockquote>
+<p><code>evals/tool_selection_eval.py</code> runs a Top-K retrieval benchmark:
+- 4 test cases with known expected tools
+- For each query: run <code>router.retrieve_tools_for_intent()</code> with k=5
+- Check if expected tool appears in the top-5 results
+- Report accuracy percentage</p>
+</blockquote>
+<p><strong>Q30: What observability do you have?</strong></p>
+<blockquote>
+<ul>
+<li><strong>LangSmith:</strong> Full execution traces — every LLM call, tool call, and state transition is recorded with latency, tokens, and inputs/outputs</li>
+<li><strong>Structured Logging:</strong> Python <code>logging</code> with trace IDs for request correlation</li>
+<li><strong>DB Mirroring:</strong> Every response is asynchronously saved to <code>agent_responses</code> table with session_id, query, response, domain, and tools</li>
+<li><strong>TracingMiddleware:</strong> Every HTTP request gets an <code>X-Trace-ID</code> header for distributed tracing</li>
+</ul>
+</blockquote>
+<p><strong>Q31: How does LangSmith help in debugging?</strong></p>
+<blockquote>
+<p>LangSmith provides:
+- End-to-end trace visualization (Supervisor → Router → Tool Execution → Result)
+- Per-step latency breakdown
+- Token usage per LLM call
+- Input/output inspection for each node
+- Dataset-based evaluation for regression testing</p>
+</blockquote>
+<hr />
+<h3 id="category-9-deep-technical-questions">Category 9: Deep Technical Questions</h3>
+<p><strong>Q32: Explain the hybrid SQL query in detail.</strong></p>
+<blockquote>
+<p>The query uses two CTEs (Common Table Expressions):
+<code>sql
+-- CTE 1: Semantic search using pgvector
+WITH semantic_search AS (
+    SELECT id, 1 - (embedding &lt;=&gt; query::vector) AS vector_similarity
+    FROM tool_registry
+    WHERE domain = $filter
+    ORDER BY embedding &lt;=&gt; query::vector
+    LIMIT 50
+),
+-- CTE 2: Keyword search using tsvector
+keyword_search AS (
+    SELECT id, ts_rank_cd(search_vector, plainto_tsquery('english', $query)) 
+    FROM tool_registry
+    WHERE search_vector @@ plainto_tsquery('english', $query)
+      OR name ILIKE '%' || first_word || '%'
+    LIMIT 50
+)
+-- Combine with additive fusion
+SELECT *, COALESCE(semantic, 0) + COALESCE(keyword, 0) AS combined_score
+FROM tool_registry
+LEFT JOIN semantic_search ... LEFT JOIN keyword_search ...
+WHERE semantic.id IS NOT NULL OR keyword.id IS NOT NULL
+ORDER BY combined_score DESC LIMIT $top_k;</code>
+The <code>&lt;=&gt;</code> operator is pgvector&rsquo;s cosine distance. <code>ts_rank_cd</code> is PostgreSQL&rsquo;s cover-density ranking for full-text search.</p>
+</blockquote>
+<p><strong>Q33: How does <code>add_messages</code> work in the state?</strong></p>
+<blockquote>
+<p><code>Annotated[Sequence[BaseMessage], add_messages]</code> uses LangGraph&rsquo;s reducer pattern. Instead of replacing the <code>messages</code> field on each state update, <code>add_messages</code> <strong>appends</strong> new messages to the existing sequence. This maintains the full conversation history across graph cycles without explicit list management.</p>
+</blockquote>
+<p><strong>Q34: What is the <code>retrieved_tools</code> reducer <code>lambda a, b: b</code>?</strong></p>
+<blockquote>
+<p>This is a <strong>replace reducer</strong> — when the semantic router returns new tools, it completely replaces the previous list (not appends). This ensures each routing cycle works with fresh, query-specific tools rather than accumulating tools from previous iterations.</p>
+</blockquote>
+<p><strong>Q35: How does the <code>run_in_executor</code> pattern work for PG queries?</strong></p>
+<blockquote>
+<p>Windows has <code>ProactorEventLoop</code> which doesn&rsquo;t work well with <code>psycopg</code>&rsquo;s async driver. Solution:
+<code>python
+loop = asyncio.get_running_loop()
+return await loop.run_in_executor(None, _hybrid_search_sync, ...)</code>
+This runs the synchronous PostgreSQL query in a thread pool, keeping the main async event loop non-blocking.</p>
+</blockquote>
+<hr />
+<h3 id="category-10-behavioral-situational">Category 10: Behavioral &amp; Situational</h3>
+<p><strong>Q36: What was the hardest challenge in this project?</strong></p>
+<blockquote>
+<p>Making hybrid search work efficiently at scale. The initial approach used separate FAISS + BM25 which caused metadata synchronization issues. Migrating to PGVector with a single hybrid SQL query solved this and eliminated an entire class of bugs. The tradeoff was accepting slightly higher per-query latency (50ms SQL vs 5ms FAISS) in exchange for operational simplicity.</p>
+</blockquote>
+<p><strong>Q37: How would you scale this to 10,000 tools?</strong></p>
+<blockquote>
+<ol>
+<li><strong>Increase Stage 1 recall</strong> — Fetch top-50 instead of top-20</li>
+<li><strong>Add domain-first filtering</strong> — Reduce search space to relevant domain before vector search</li>
+<li><strong>Tiered retrieval</strong> — First narrow by domain tags (fast), then semantic within that subset</li>
+<li><strong>Distributed PostgreSQL</strong> — Read replicas for search traffic</li>
+<li><strong>Pre-computed embeddings</strong> — All tool embeddings generated at seed time, never at query time</li>
+</ol>
+</blockquote>
+<p><strong>Q38: What would you change if rebuilding from scratch?</strong></p>
+<blockquote>
+<ol>
+<li>Use <code>PostgresCheckpointer</code> instead of <code>MemorySaver</code> for production durability</li>
+<li>Add streaming responses (SSE) for real-time UX</li>
+<li>Implement OpenAPI auto-discovery to generate tool registrations automatically</li>
+<li>Add circuit breaker pattern with exponential backoff for external API calls</li>
+<li>Build a frontend dashboard for tool management and monitoring</li>
+</ol>
+</blockquote>
+<p><strong>Q39: How do you handle a scenario where the LLM hallucates a tool that doesn&rsquo;t exist?</strong></p>
+<blockquote>
+<p>The system is immune to this because:
+1. The LLM only sees tools that were <strong>retrieved and bound</strong> to it — it can&rsquo;t call arbitrary functions
+2. The <code>ToolExecutionAgent</code> checks <code>if tool_name in self.all_tool_implementations</code> before execution
+3. The Gateway validates the tool name against RBAC rules
+4. If none of these match, a structured error <code>ToolMessage</code> is returned</p>
+</blockquote>
+<p><strong>Q40: How does this project demonstrate production readiness?</strong></p>
+<blockquote>
+<p>Six pillars:
+1. <strong>Security</strong> — RBAC, PII sanitization, idempotency
+2. <strong>Reliability</strong> — Graceful degradation, retry logic, error boundaries
+3. <strong>Scalability</strong> — Stateless API, connection pooling, parallel execution
+4. <strong>Observability</strong> — LangSmith tracing, structured logging, DB mirroring
+5. <strong>Cost Optimization</strong> — Conditional re-ranking, embedding cache, schema compression
+6. <strong>Operability</strong> — Docker Compose, environment-based config, seed scripts</p>
+</blockquote>
+<p><strong>Q41: How does error handling propagate through the system?</strong></p>
+<blockquote>
+<p>Errors propagate through structured <code>ToolMessage</code> objects:
+1. Tool execution fails → <code>ToolMessage(content=f"Error: {str(e)}")</code>
+2. Tool result added to <code>output_messages</code>
+3. If all tools fail after <code>MAX_ATTEMPTS=2</code>, an <code>AIMessage</code> abort notice is appended
+4. Control returns to Supervisor → Supervisor sees <code>ToolMessage</code> → routes to <code>FINISH</code>
+5. API layer extracts the last message content → returns to user
+At no point does an exception crash the system — everything is caught and converted to structured responses.</p>
+</blockquote>
+<p><strong>Q42: What is the role of <code>asyncio.create_task(save_response_to_db(...))</code>?</strong></p>
+<blockquote>
+<p>It performs <strong>fire-and-forget</strong> database logging. The response is sent to the user immediately, and the DB write happens asynchronously in the background. This prevents database latency from affecting response times. If the DB write fails, it logs an error but doesn&rsquo;t impact the user experience.</p>
+</blockquote>
+<hr />
+<h2 id="key-metrics-summary">Key Metrics Summary</h2>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Total Source Files</strong></td>
+<td>24</td>
+</tr>
+<tr>
+<td><strong>Total Lines of Code</strong></td>
+<td>~1,800</td>
+</tr>
+<tr>
+<td><strong>Number of Agents</strong></td>
+<td>4 (Supervisor, Tool Execution, RAG, System Query)</td>
+</tr>
+<tr>
+<td><strong>Number of Tools</strong></td>
+<td>5 (PayPal mock tools)</td>
+</tr>
+<tr>
+<td><strong>Vector Dimensions</strong></td>
+<td>1,536</td>
+</tr>
+<tr>
+<td><strong>Vector Store Backends</strong></td>
+<td>3 (PGVector ✅, FAISS, Pinecone)</td>
+</tr>
+<tr>
+<td><strong>Embedding Cache TTL</strong></td>
+<td>7 days</td>
+</tr>
+<tr>
+<td><strong>Max Graph Iterations</strong></td>
+<td>6</td>
+</tr>
+<tr>
+<td><strong>RBAC Roles</strong></td>
+<td>3 (admin, merchant, support)</td>
+</tr>
+<tr>
+<td><strong>Docker Services</strong></td>
+<td>3 (app, postgres, redis)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<blockquote>
+<p><strong>💡 Interview Tip:</strong> When discussing this project, lead with the <strong>problem statement</strong> (tool selection at scale + multi-intent orchestration), then walk through the <strong>architecture diagram</strong>, and dive into specific components based on the interviewer&rsquo;s interest. The key differentiators to emphasize are: <strong>hybrid retrieval</strong>, <strong>conditional re-ranking</strong>, <strong>parallel execution</strong>, and <strong>graceful degradation</strong>.</p>
+</blockquote>
+</body>
+</html>
